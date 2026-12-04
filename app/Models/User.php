@@ -17,7 +17,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     // utiliser la table existante
-    protected $table = 'utilisateur';
+    protected $table = 'Utilisateur';
 
     /**
      * Get the attributes that should be cast.
@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+}
+
+protected $table = 'Utilisateur';
+protected $primaryKey = 'nom_de_ta_cle_primaire';
+
+public function getAuthPassword()
+{
+    return $this->mdpUti;
 }
