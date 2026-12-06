@@ -1,40 +1,45 @@
-
 <?php
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['nom', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['nom', 'emaUti', 'mdpUti'])]
+#[Hidden(['mdpUti'])]
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use Notifiable;
 
-    // utiliser la table existante
-    protected $table = 'Utilisateur';
+    protected $table = 'utilisateur';
+    protected $primaryKey = 'idUti';
 
-    /**
-     * Get the attributes that should be cast.
-     */
+    // Retire cette ligne si ta table a created_at et updated_at
+    public $timestamps = false;
+
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'mdpUti' => 'hashed',
         ];
     }
-}
 
-protected $table = 'Utilisateur';
-protected $primaryKey = 'idUti';
+    // Indique à Laravel où est le mot de passe
+    public function getAuthPassword()
+    {
+        return $this->mdpUti;
+    }
 
-public function getAuthPassword()
-{
-    return $this->mdpUti;
+    // Pour l'envoi des mails (réinitialisation de mot de passe)
+    public function getEmailForPasswordReset()
+    {
+        return $this->emaUti;
+    }
+
+    public function routeNotificationForMail()
+    {
+        return $this->emaUti;
+    }
 }
