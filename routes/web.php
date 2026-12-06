@@ -30,4 +30,20 @@ Route::get('/menu', function () {
     return view('menu');
 })->middleware(['auth', 'verified'])->name('menu');
 
+Route::get('/cinemas', function () {
+    return 'cinemas';
+});
+
+Route::get('/films', function () {
+    return 'films';
+});
+
+Route::get('/acteurs', function () {
+    return 'acteurs';
+});
+
+Route::get('/realisateurs', function () {
+    return 'realisateurs';
+});
+
 require __DIR__.'/auth.php';
