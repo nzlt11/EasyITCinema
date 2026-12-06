@@ -2367,6 +2367,12 @@ INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, 
   (4, 'Leroy', 'Nathan', 'nathan.leroy@example.com', '0612345604', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE, '2026-06-15 14:10:00', FALSE, 2, 2),
   (5, 'Roux', 'Clémence', 'clemence.roux@example.com', '0612345605', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE, '2026-11-30 11:30:00', TRUE, 1, 4);
 
+  INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idTar, idCin) VALUES
+  (99, 'Admin', 'Admin', 'admin', '0612345601', 'admin', TRUE, '2025-03-12 18:20:00', TRUE, 2, 1)
+
+  INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idTar, idCin) VALUES
+  (100, 'Admin', 'Admin', 'admin@example.com', '0612345601', 'admin', TRUE, '2025-03-12 18:20:00', TRUE, 2, 1)
+
 INSERT INTO Reservation (idRes, codRes, datRes, expRes, staRes, nbpRes, priRes, sesRes, idUti, idSea) VALUES
   (1, 'CFA-48213', '2026-12-03 09:41:00', NULL, 'CONFIRMEE', 3, 28.50, NULL, 1, 66),
   (2, 'CFA-48214', '2026-12-03 10:02:00', NULL, 'CONFIRMEE', 2, 21.00, NULL, 2, 98),

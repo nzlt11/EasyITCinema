@@ -42,7 +42,12 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('emaUti', 'mdpUti'), $this->boolean('remember'))) {
+        $credentials = [
+            'emaUti'   => $this->input('email'),      // colonne en base => champ du formulaire
+            'password' => $this->input('password'),   // toujours "password" ici
+        ];
+
+        if (! Auth::attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
