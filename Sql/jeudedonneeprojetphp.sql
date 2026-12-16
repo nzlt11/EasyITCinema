@@ -2363,12 +2363,12 @@ INSERT INTO Seance (idSea, datSea, lanSea, idFil, idSal) VALUES
 INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idCin) VALUES
   (1, 'Martin', 'Sophie', 'sophie.martin@example.com', '0612345601', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2025-03-12 18:20:00', TRUE, 1),
   (2, 'Dubois', 'Julien', 'julien.dubois@example.com', '0612345602', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2025-09-02 09:05:00', FALSE, 3),
-  (3, 'Petit', 'Amina', 'amina.petit@example.com', NULL, '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-01-20 21:44:00', TRUE, 2, NULL),
+  (3, 'Petit', 'Amina', 'amina.petit@example.com', NULL, '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-01-20 21:44:00', TRUE, NULL),
   (4, 'Leroy', 'Nathan', 'nathan.leroy@example.com', '0612345604', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-06-15 14:10:00', FALSE, 2),
   (5, 'Roux', 'Clémence', 'clemence.roux@example.com', '0612345605', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-11-30 11:30:00', TRUE, 4);
 
-  INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idCin) VALUES
-  (100, 'Admin', 'Admin', 'admin@example.com', '0612345601', 'admin', TRUE, '2025-03-12 18:20:00', TRUE, 1);
+INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idCin) VALUES
+  (100, 'Admin', 'Admin', 'admin@example.com', '0612345601', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', TRUE, '2025-03-12 18:20:00', TRUE, 1);
 
 INSERT INTO Reservation (idRes, codRes, datRes, expRes, staRes, nbpRes, priRes, sesRes, idUti, idSea) VALUES
   (1, 'CFA-48213', '2026-12-03 09:41:00', NULL, 'CONFIRMEE', 3, 28.50, NULL, 1, 66),
@@ -2382,23 +2382,23 @@ INSERT INTO Reservation (idRes, codRes, datRes, expRes, staRes, nbpRes, priRes, 
   (9, 'CFA-48218', '2026-12-03 10:10:00', '2026-12-03 10:20:00', 'EN_ATTENTE', 2, 21.00, 'sess_d41d8cd98f00b204e980', NULL, 66),
   (10, 'CFA-48219', '2026-12-02 15:30:00', '2026-12-02 15:40:00', 'ANNULEE', 1, 10.50, NULL, 4, 98);
 
-INSERT INTO Occuper (idRes, idPla, idSea, idTar) VALUES
-  (1, 974, 66, 1),
-  (1, 975, 66, 1),
-  (1, 976, 66, 2),
-  (2, 1796, 98, 1),
-  (2, 1797, 98, 1),
-  (3, 1, 138, 2),
-  (4, 1500, 178, 1),
-  (4, 1501, 178, 2),
-  (5, 550, 227, 1),
-  (5, 551, 227, 1),
-  (5, 552, 227, 1),
-  (5, 553, 227, 2),
-  (6, 72, 1, 2),
-  (6, 73, 1, 2),
-  (7, 268, 2, 2),
-  (8, 424, 3, 2),
-  (8, 425, 3, 1),
-  (9, 972, 66, 1),
-  (9, 973, 66, 1);
+INSERT INTO Occuper (idRes, idPla, idSea) VALUES
+  (1, 974, 66),
+  (1, 975, 66),
+  (1, 976, 66),
+  (2, 1796, 98),
+  (2, 1797, 98),
+  (3, 1, 138),
+  (4, 1500, 178),
+  (4, 1501, 178),
+  (5, 550, 227),
+  (5, 551, 227),
+  (5, 552, 227),
+  (5, 553, 227),
+  (6, 72, 1),
+  (6, 73, 1),
+  (7, 268, 2),
+  (8, 424, 3),
+  (8, 425, 3),
+  (9, 972, 66),
+  (9, 973, 66);
