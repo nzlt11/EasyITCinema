@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  Page personne.html — CineForAll
+  Cette page est volontairement presque vide : le contenu est fabriqué par js/app.js.
+  - data-page="personne" sur <body> indique au JS quelle page dessiner (fonction P.personne dans app.js).
+  - class="has-hero" (si présente) = page avec une grande image en haut : le header est
+    transparent puis devient opaque au scroll.
+  - <main id="main"> est rempli par le JS. tabindex="-1" permet d'y envoyer le focus
+    (lien "Aller au contenu").
+  - js/data.js (les données) est chargé AVANT js/app.js (qui les utilise).
+    defer = les scripts s'exécutent quand tout le HTML est lu.
+  - viewport : la page s'adapte à la largeur du téléphone (zoom autorisé).
+  - Polices : Lilita One (police imposée pour le logo) + Inter (remplace SF Pro hors Apple).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acteur·rice — CineForAll</title>
+<meta name="description" content="Biographie et films à l'affiche.">
+<meta name="theme-color" content="#0C0B0B">
+<link rel="icon" href="IMG/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="personne">
+<main id="main" tabindex="-1"></main>
+<script src="js/data.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

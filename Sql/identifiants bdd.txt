@@ -5,3 +5,29 @@ nathan.leroy@example.com: password
 clemence.roux@example.com: password
 
 admin@example.com: admin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idTar, idCin) VALUES
+  (1, 'Martin', 'Sophie', 'sophie.martin@example.com', '0612345601', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2025-03-12 18:20:00', TRUE, 2, 1),
+  (2, 'Dubois', 'Julien', 'julien.dubois@example.com', '0612345602', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2025-09-02 09:05:00', FALSE, 1, 3),
+  (3, 'Petit', 'Amina', 'amina.petit@example.com', NULL, '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-01-20 21:44:00', TRUE, 2, NULL),
+  (4, 'Leroy', 'Nathan', 'nathan.leroy@example.com', '0612345604', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-06-15 14:10:00', FALSE, 2, 2),
+  (5, 'Roux', 'Clémence', 'clemence.roux@example.com', '0612345605', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', FALSE, '2026-11-30 11:30:00', TRUE, 1, 4);
+
+  INSERT INTO Utilisateur (idUti, nomUti, preUti, emaUti, telUti, mdpUti, staUti, dinUti, notUti, idTar, idCin) VALUES
+  (100, 'Admin', 'Admin', 'admin@example.com', '0612345601', 'admin', TRUE, '2025-03-12 18:20:00', TRUE, 2, 1);

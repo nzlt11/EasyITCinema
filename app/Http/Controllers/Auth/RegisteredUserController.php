@@ -31,15 +31,29 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'nomUti' => ['required', 'string', 'max:50'],
+            'preUti' => ['required', 'string', 'max:50'],
+            'emaUti' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:utilisateur,emaUti'],
+            'telUti' => ['nullable', 'string', 'max:20'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'nomUti.required' => 'Le nom est obligatoire.',
+            'preUti.required' => 'Le prénom est obligatoire.',
+            'emaUti.required' => 'L\'adresse e-mail est obligatoire.',
+            'emaUti.email' => 'L\'adresse e-mail n\'est pas valide.',
+            'emaUti.unique' => 'Un compte existe déjà avec cette adresse e-mail.',
+            'password.required' => 'Le mot de passe est obligatoire.',
+            'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
+            'password.min' => 'Le mot de passe doit contenir au moins :min caractères.',
         ]);
 
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'nomUti' => $request->nomUti,
+            'preUti' => $request->preUti,
+            'emaUti' => $request->emaUti,
+            'telUti' => $request->telUti,
+            'mdpUti' => Hash::make($request->password),
+            'staUti' => 1,
         ]);
 
         event(new Registered($user));

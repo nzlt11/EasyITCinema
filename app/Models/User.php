@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['nom', 'emaUti', 'mdpUti'])]
+#[Fillable(['nomUti', 'preUti', 'emaUti', 'telUti', 'mdpUti', 'staUti', 'dinUti', 'notUti', 'idTar', 'idCin'])]
 #[Hidden(['mdpUti'])]
 class User extends Authenticatable
 {
@@ -20,6 +20,11 @@ class User extends Authenticatable
      * Nom de la colonne mot de passe (la table utilise mdpUti, pas password).
      */
     protected $authPasswordName = 'mdpUti';
+
+    /**
+     * La table utilisateur n'a pas de colonne remember_token.
+     */
+    protected $rememberTokenName = '';
 
     // Retire cette ligne si ta table a created_at et updated_at
     public $timestamps = false;
@@ -43,8 +48,16 @@ class User extends Authenticatable
         return $this->emaUti;
     }
 
-    public function routeNotificationForMail()
+    public function routeNotificationForMail($notification = null)
     {
         return $this->emaUti;
+    }
+
+    /**
+     * Nom affiché (pratique pour les vues).
+     */
+    public function getNameAttribute(): string
+    {
+        return trim(($this->preUti ?? '') . ' ' . ($this->nomUti ?? ''));
     }
 }
