@@ -1,5 +1,6 @@
-<?php
+ï»¿<?php
 
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -152,6 +153,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/utilisateurs', [AdminUserController::class, 'index'])->name('users.index');
+    Route::delete('/utilisateurs/{idUti}', [AdminUserController::class, 'destroy'])->name('users.destroy');
 });
 
 Route::get('/menu', function () {
@@ -325,7 +331,7 @@ Route::middleware('auth')->group(function () {
                 'idUti' => auth()->user()->idUti ?? auth()->id(),
             ]);
 
-            return redirect()->route('films.show', $seance->idFil)->with('reservation_success', "Reservation confirmee (n‹ {$id}) pour \"{$seance->titFil}\".");
+            return redirect()->route('films.show', $seance->idFil)->with('reservation_success', "Reservation confirmee (nï¿½ï¿½ {$id}) pour \"{$seance->titFil}\".");
         } catch (\Throwable $e) {
             return back()->withErrors(['reservation' => "Impossible d'enregistrer la reservation : " . $e->getMessage()])->withInput();
         }

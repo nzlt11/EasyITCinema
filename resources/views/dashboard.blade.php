@@ -12,6 +12,18 @@
             <p class="muted">Gerez vos informations personnelles et la securite de votre compte.</p>
         </div>
 
+        @if($user->isAdmin())
+            <section class="card stack" style="gap:12px">
+                <div class="stack" style="gap:6px">
+                    <h2 class="h3">Administration</h2>
+                    <p class="muted">Vous êtes administrateur. Vous pouvez gérer les comptes utilisateurs.</p>
+                </div>
+                <div>
+                    <a class="btn" href="{{ route('admin.users.index') }}">Gérer les utilisateurs</a>
+                </div>
+            </section>
+        @endif
+
         @if (session('status') === 'profile-updated')
             <div class="alert-status" role="status">Vos informations ont ete enregistrees.</div>
         @endif
