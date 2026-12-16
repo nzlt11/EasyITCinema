@@ -53,13 +53,13 @@ class RegisteredUserController extends Controller
             'emaUti' => $request->emaUti,
             'telUti' => $request->telUti,
             'mdpUti' => Hash::make($request->password),
-            'staUti' => 1,
+            'staUti' => 0, // compte standard (pas admin) par défaut
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('films', absolute: false));
     }
 }

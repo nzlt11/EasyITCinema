@@ -21,6 +21,7 @@
         .chip-link[aria-pressed="true"] { background: var(--fg); color: var(--ink); border-color: var(--fg); font-weight: 600; }
         .empty-note { color: var(--fg-2); font-size: 16px; padding: 24px 0; }
         .page-pad { padding-top: calc(var(--header) + clamp(24px,4vw,56px)); }
+        .poster-link { text-decoration:none; color:inherit; }
     </style>
 </head>
 <body>
@@ -97,7 +98,7 @@
     <div class="grid-posters" id="grid">
         @forelse($films as $film)
             @php $poster = $img($film->affFil); @endphp
-            <article class="poster" aria-label="{{ $film->titFil }}">
+            <a class="poster poster-link" href="{{ route('films.show', $film->idFil) }}" aria-label="Voir {{ $film->titFil }}">
                 <div class="poster-img">
                     @if($poster)
                         <img src="{{ $poster }}" alt="Affiche de {{ $film->titFil }}" loading="lazy" decoding="async" width="342" height="513">
@@ -115,7 +116,7 @@
                 @if(!empty($film->synFil))
                     <span class="muted" style="font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">{{ $film->synFil }}</span>
                 @endif
-            </article>
+            </a>
         @empty
             <p class="empty-note">Aucun film trouve. Importez le jeu de donnees SQL (`Sql/jeudedonneeprojetphp.sql`) dans la base configuree.</p>
         @endforelse

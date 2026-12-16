@@ -16,16 +16,31 @@ class ProfileUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $userId = $this->user()?->idUti ?? $this->user()?->getKey();
+
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
+            'preUti' => ['required', 'string', 'max:50'],
+            'nomUti' => ['required', 'string', 'max:50'],
+            'emaUti' => [
                 'required',
                 'string',
                 'lowercase',
                 'email',
                 'max:255',
-                Rule::unique(User::class)->ignore($this->user()->id),
+                Rule::unique('utilisateur', 'emaUti')->ignore($userId, 'idUti'),
             ],
+            'telUti' => ['nullable', 'string', 'max:20'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'preUti.required' => 'Le prenom est obligatoire.',
+            'nomUti.required' => 'Le nom est obligatoire.',
+            'emaUti.required' => "L'adresse e-mail est obligatoire.",
+            'emaUti.email' => "L'adresse e-mail n'est pas valide.",
+            'emaUti.unique' => 'Cette adresse e-mail est deja utilisee.',
         ];
     }
 }

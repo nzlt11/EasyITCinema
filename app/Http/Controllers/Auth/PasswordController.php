@@ -18,10 +18,16 @@ class PasswordController extends Controller
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
             'password' => ['required', Password::defaults(), 'confirmed'],
+        ], [
+            'current_password.required' => 'Le mot de passe actuel est obligatoire.',
+            'current_password.current_password' => 'Le mot de passe actuel est incorrect.',
+            'password.required' => 'Le nouveau mot de passe est obligatoire.',
+            'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
+            'password.min' => 'Le mot de passe doit contenir au moins :min caracteres.',
         ]);
 
         $request->user()->update([
-            'password' => Hash::make($validated['password']),
+            'mdpUti' => Hash::make($validated['password']),
         ]);
 
         return back()->with('status', 'password-updated');

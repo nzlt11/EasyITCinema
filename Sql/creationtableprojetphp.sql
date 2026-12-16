@@ -38,16 +38,7 @@ CREATE TABLE `Acteur` (
   `phoAct` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE Avis (
-    idAvi INT AUTO_INCREMENT PRIMARY KEY,
-    notAvi TINYINT NOT NULL,
-    comAvi TEXT,
-    datAvi DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    idUti INT NOT NULL,
-    idFil INT NOT NULL,
-    FOREIGN KEY (idUti) REFERENCES Utilisateur(idUti),
-    FOREIGN KEY (idFil) REFERENCES Film(idFil)
-);
+
 
 -- --------------------------------------------------------
 
@@ -278,6 +269,7 @@ CREATE TABLE `Utilisateur` (
   `idTar` int DEFAULT NULL,
   `idCin` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 
 --
 -- Index pour les tables déchargées
@@ -554,6 +546,17 @@ ALTER TABLE `Seance`
 ALTER TABLE `Utilisateur`
   ADD CONSTRAINT `Utilisateur_ibfk_1` FOREIGN KEY (`idTar`) REFERENCES `Tarif` (`idTar`),
   ADD CONSTRAINT `Utilisateur_ibfk_2` FOREIGN KEY (`idCin`) REFERENCES `Cinema` (`idCin`);
+
+  CREATE TABLE Avis (
+    idAvi INT AUTO_INCREMENT PRIMARY KEY,
+    notAvi TINYINT NOT NULL,
+    comAvi TEXT,
+    datAvi DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    idUti INT NOT NULL,
+    idFil INT NOT NULL,
+    FOREIGN KEY (idUti) REFERENCES Utilisateur(idUti),
+    FOREIGN KEY (idFil) REFERENCES Film(idFil)
+);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -3,7 +3,7 @@
 -- Semaine cinéma du mercredi 09/12/2026 au mardi 15/12/2026 ; quelques séances passées fin novembre.
 -- Mot de passe de tous les comptes de test : password
 -- ============================================================
-USE P2027_2SIO_Projet_CineForAll;
+USE projet_php;
 
 INSERT INTO TypeCinema (idTci, libTci, desTci) VALUES
   (1, 'Art et essai', NULL),

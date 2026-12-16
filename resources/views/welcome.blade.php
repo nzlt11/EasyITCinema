@@ -122,7 +122,7 @@
         <div class="rail" id="railFilms">
             @forelse($featuredFilms as $film)
                 @php $poster = $img($film->affFil, $film->titFil); @endphp
-                <a class="poster" href="{{ url('/films') }}" aria-label="{{ $film->titFil }}">
+                <a class="poster" href="{{ route('films.show', $film->idFil) }}" aria-label="{{ $film->titFil }}">
                     <div class="poster-img">
                         @if($poster)
                             <img src="{{ $poster }}" alt="Affiche de {{ $film->titFil }}" loading="lazy" decoding="async" width="342" height="513">
