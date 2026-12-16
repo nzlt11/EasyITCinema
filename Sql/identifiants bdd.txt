@@ -1,0 +1,7 @@
+sophie.martin@example.com: password
+julien.dubois@example.com: password
+amina.petit@example.com: password
+nathan.leroy@example.com: password
+clemence.roux@example.com: password
+
+admin@example.com: admin

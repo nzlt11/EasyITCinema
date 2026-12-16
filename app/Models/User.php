@@ -16,6 +16,11 @@ class User extends Authenticatable
     protected $table = 'utilisateur';
     protected $primaryKey = 'idUti';
 
+    /**
+     * Nom de la colonne mot de passe (la table utilise mdpUti, pas password).
+     */
+    protected $authPasswordName = 'mdpUti';
+
     // Retire cette ligne si ta table a created_at et updated_at
     public $timestamps = false;
 
