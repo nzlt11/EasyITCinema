@@ -159,12 +159,95 @@ Route::get('/menu', function () {
     return view('menu');
 })->middleware(['auth', 'verified'])->name('menu');
 
-Route::get('/cinemas', function () {
-    return 'cinemas';
+Route::get('/films', function () {
+    $selectedGenre = request('genre', 'Tous');
+    $tri = request('tri', 'sortie');
+
+    $films = collect();
+    $genres = collect(['Tous']);
+
+    try {
+        if (Schema::hasTable('Film')) {
+            $query = DB::table('Film')
+                ->leftJoin('Concerne', 'Film.idFil', '=', 'Concerne.idFil')
+                ->leftJoin('Genre', 'Genre.idGen', '=', 'Concerne.idGen')
+                ->select(
+                    'Film.idFil',
+                    'Film.titFil',
+                    'Film.synFil',
+                    'Film.dsrFil',
+                    'Film.durFil',
+                    'Film.claFil',
+                    'Film.teaFil',
+                    'Film.affFil',
+                    DB::raw("GROUP_CONCAT(DISTINCT Genre.nomGen ORDER BY Genre.nomGen SEPARATOR ', ') as genres")
+                )
+                ->groupBy('Film.idFil', 'Film.titFil', 'Film.synFil', 'Film.dsrFil', 'Film.durFil', 'Film.claFil', 'Film.teaFil', 'Film.affFil');
+
+            $films = $query->get()->map(function ($film) {
+                $film->genres = $film->genres ? explode(', ', $film->genres) : [];
+                return $film;
+            });
+
+            $allGenres = $films->flatMap(fn ($f) => $f->genres)->filter()->unique()->sort()->values();
+            $genres = collect(['Tous'])->merge($allGenres);
+
+            if ($selectedGenre !== 'Tous') {
+                $films = $films->filter(fn ($f) => in_array($selectedGenre, $f->genres, true))->values();
+            }
+
+            $films = match ($tri) {
+                'titre' => $films->sortBy('titFil', SORT_NATURAL | SORT_FLAG_CASE)->values(),
+                'duree' => $films->sortBy('durFil')->values(),
+                'note' => $films->sortByDesc('dsrFil')->values(), // pas de note en BDD: fallback sortie
+                default => $films->sortByDesc('dsrFil')->values(),
+            };
+        }
+    } catch (\Throwable $e) {
+        // Page affichable même sans BDD.
+    }
+
+    return view('films', [
+        'films' => $films,
+        'genres' => $genres,
+        'selectedGenre' => $selectedGenre,
+        'tri' => $tri,
+    ]);
 });
 
-Route::get('/films', function () {
-    return 'films';
+Route::get('/cinemas', function () {
+    $cinemas = collect();
+
+    try {
+        if (Schema::hasTable('Cinema')) {
+            $cinemas = DB::table('Cinema')
+                ->leftJoin('TypeCinema', 'Cinema.idTci', '=', 'TypeCinema.idTci')
+                ->select(
+                    'Cinema.idCin',
+                    'Cinema.nomCin',
+                    'Cinema.adrCin',
+                    'Cinema.cpoCin',
+                    'Cinema.vilCin',
+                    'Cinema.telCin',
+                    'Cinema.emaCin',
+                    'Cinema.latCin',
+                    'Cinema.lonCin',
+                    'Cinema.phoCin',
+                    'Cinema.accCin',
+                    'Cinema.pmrCin',
+                    'TypeCinema.libTci'
+                )
+                ->orderBy('Cinema.vilCin')
+                ->orderBy('Cinema.nomCin')
+                ->get();
+        }
+    } catch (\Throwable $e) {
+        // Page affichable même sans BDD.
+    }
+
+    return view('cinemas', [
+        'cinemas' => $cinemas,
+    ]);
 });
 
 Route::get('/acteurs', function () {
