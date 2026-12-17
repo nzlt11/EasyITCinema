@@ -60,4 +60,9 @@ class User extends Authenticatable
     {
         return trim(($this->preUti ?? '') . ' ' . ($this->nomUti ?? ''));
     }
+
+    public function isAdmin(): bool
+    {
+        return (bool) $this->staUti;
+    }
 }
