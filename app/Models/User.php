@@ -54,7 +54,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Affichage du prenom et nom
+     * Affichage prenom + nom pour les tables
      */
     public function getNameAttribute(): string
     {
